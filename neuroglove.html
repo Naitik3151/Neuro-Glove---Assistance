@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Neuro Glove Assistance — Final v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f7f7; --card:#fff; --accent:#0f766e; --accent-2:#0b9a90; --muted:#6b7280;
+  --radius:14px; --shadow: 0 12px 30px rgba(2,6,23,0.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#fff);font-family:Inter,system-ui,'Segoe UI',Roboto,'Poppins',sans-serif;color:#042a27}
+.wrap{max-width:1250px;margin:20px auto;padding:18px}
+.grid{display:grid;grid-template-columns:300px 1fr 320px;gap:18px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr;}}
+.panel{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(180deg,#19c7b3,#0f766e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.h1{font-size:18px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.btn{background:var(--accent);color:white;padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid rgba(4,42,39,0.06);color:var(--accent)}
+.small{font-size:13px;color:var(--muted)}
+/* doctor card */
+.doctor-card{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(180deg,#f7fffd,#eefdfb);border:1px solid rgba(11,110,107,0.06)}
+.doctor-row{display:flex;align-items:center;gap:12px}
+.avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,#eafbf9,#dff3f2);display:flex;align-items:center;justify-content:center;font-weight:700;color:#07594f}
+.doc-main{flex:1}
+.doc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.doc-name{font-weight:800;color:#064a44}
+.doc-spec{color:var(--muted);margin-top:6px;font-size:13px}
+.doc-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:12px}
+.phone-link{color:var(--accent);font-weight:700;text-decoration:none}
+.right-actions{display:flex;align-items:center;gap:12px}
+.distance{color:#07594f;font-weight:700}
+.directions{color:var(--accent-2);font-weight:700;text-decoration:none;cursor:pointer}
+
+/* helplines */
+.helplines{margin-top:16px}
+.helplines .row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px}
+.helplines .row+ .row{margin-top:8px}
+.helplines .label{color:var(--muted)}
+.helplines .value a{color:var(--accent);font-weight:700;text-decoration:none}
+
+/* center main monitor */
+.main{background:linear-gradient(180deg,#053c3a,#0f574f);border-radius:16px;padding:16px;color:white;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:720px}
+.main-top{display:flex;align-items:center;gap:12px}
+.title{font-weight:800;font-size:20px}
+.inventor{font-size:13px;color:rgba(255,255,255,0.85)}
+.actions{margin-left:auto;display:flex;gap:12px;align-items:center}
+.lang-select{display:flex;gap:8px;align-items:center}
+select{padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.06);color:white}
+.searchBtn{background:#0cb79f;padding:8px 12px;border-radius:10px;border:0;color:white;font-weight:700;cursor:pointer}
+.monitor-wrap{margin-top:16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:12px;flex:1;display:flex;flex-direction:column}
+.monitor-header{display:flex;align-items:center;gap:12px}
+.monitor-title{font-weight:700}
+.conn-buttons{margin-left:auto;display:flex;gap:8px}
+.conn-buttons button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.95);padding:8px 10px;border-radius:8px;cursor:pointer}
+.monitor{background:rgba(0,0,0,0.15);border-radius:8px;padding:12px;margin-top:12px;color:#e6fbf8;font-family:Menlo,monospace;font-size:13px;line-height:1.5;height:420px;overflow:auto}
+.mon-controls{display:flex;gap:8px;margin-top:12px}
+.mon-controls input{flex:1;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.06);color:white}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.8)}
+footer{margin-top:12px;display:flex;justify-content:space-between;color:rgba(255,255,255,0.75);font-size:12px}
+
+/* right column */
+.right .panel{padding:14px}
+
+/* responsiveness */
+@media(max-width:700px){
+  .doctor-card .doc-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+  .doc-top{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="grid">
+      <!-- LEFT: Doctor + helplines -->
+      <div class="panel">
+        <div class="brand">
+          <div class="logo">NG</div>
+          <div>
+            <div class="h1">Neuro Glove</div>
+            <div class="muted">Assistance • Inventor: Naitik Anand</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h3 id="findTitle">Find Doctors</h3>
+          <div id="findDesc" class="small">Search specialized doctors, view profile and get directions & contact.</div>
+        </div>
+
+        <div class="cta" style="margin-top:12px">
+          <button class="btn" id="btnNearbyDoctors">Search nearby doctors</button>
+          <!-- button belongs inside doctors card, but kept here as secondary -->
+          <button class="btn ghost" id="btnNearbyHosp">Search nearby hospitals</button>
+        </div>
+
+        <!-- doctor card -->
+        <div class="doctor-card" id="doctorCard" style="display:none" aria-live="polite">
+          <div class="doctor-row">
+            <div class="avatar" id="docInitial">DM</div>
+
+            <div class="doc-main">
+              <div class="doc-top">
+                <div>
+                  <div id="docName" class="doc-name">Dr. Meera Sharma</div>
+                </div>
+                <div class="right-actions">
+                  <!-- right aligned small actions if needed -->
+                </div>
+              </div>
+
+              <div id="docSpec" class="doc-spec">Neurologist</div>
+
+              <div class="doc-bottom">
+                <div><a id="docPhone" class="phone-link" href="tel:+919876543210">+91 9876543210</a></div>
+                <div class="right-actions">
+                  <div id="docDist" class="distance">13.0 km</div>
+                  <a id="docDir" class="directions">Directions</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- helplines -->
+        <div class="helplines" style="margin-top:16px">
+          <h4 style="margin:0 0 8px 0">Helplines</h4>
+
+          <div class="row" style="background:linear-gradient(90deg,#f8fffe,#f2fffb);">
+            <div class="label">Hospital helpline</div>
+            <div class="value"><a id="hospitalPhone" href="tel:+911122334455">+91 11 2233 4455</a></div>
+          </div>
+
+          <div class="row" style="background:linear-gradient(90deg,#fff,#f7f9f8);margin-top:8px">
+            <div class="label">Police</div>
+            <div class="value"><a href="tel:100">100</a></div>
+          </div>
+
+          <div class="row" style="background:linear-gradient(90deg,#fff,#f7f9f8);margin-top:8px">
+            <div class="label">Ambulance</div>
+            <div class="value"><a href="tel:102">102</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER: Serial monitor -->
+      <div class="main" role="main">
+        <div class="main-top">
+          <div>
+            <div class="title">Neuro Glove Assistance</div>
+            <div class="inventor">Inventor: Naitik Anand</div>
+          </div>
+
+          <div class="actions">
+            <div class="lang-select">
+              <label class="small" for="lang" style="color:rgba(255,255,255,0.85);margin-right:6px">Language</label>
+              <select id="lang" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="bn">বাংলা</option>
+                <option value="mr">मराठी</option>
+                <option value="ta">தமிழ்</option>
+                <option value="te">తెలంగాణ</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="pa">ਪੰਜਾਬੀ</option>
+                <option value="or">ଓଡ଼ିଆ</option>
+                <option value="ml">മലയാളം</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="monitor-wrap" aria-live="polite">
+          <div class="monitor-header">
+            <div class="monitor-title" id="monitorTitle">Serial Monitor</div>
+            <div class="conn-buttons">
+              <button id="btConnect">Bluetooth</button>
+              <button id="serialOpen">USB Serial</button>
+              <button id="disconnect" style="display:none">Disconnect</button>
+            </div>
+          </div>
+
+          <div id="monitor" class="monitor" role="log" aria-atomic="false"></div>
+
+          <div class="mon-controls">
+            <input id="cmdInput" placeholder="Type a command or message to send to device" />
+            <button class="btn" id="btnSend">Send</button>
+            <label class="toggle" title="Auto-translate incoming serial text?">
+              <input type="checkbox" id="autoTranslate" style="vertical-align:middle;margin-left:6px" /> Auto-translate
+            </label>
+          </div>
+        </div>
+
+        <footer>
+          <div>Run on HTTPS / localhost for Bluetooth, Serial, Geolocation</div>
+          <div>Supports Nordic UART devices & Web Serial</div>
+        </footer>
+      </div>
+
+      <!-- RIGHT: info -->
+      <div class="panel right">
+        <h3 style="margin:0 0 8px 0">Quick Info</h3>
+        <div class="small">Use left panel to find doctors and helplines. Use center panel to connect to device via Bluetooth or USB Serial and view logs.</div>
+        <div style="margin-top:14px">
+          <div style="font-weight:700;margin-bottom:6px">Notes</div>
+          <ul style="padding-left:18px;margin:0;color:var(--muted)">
+            <li>Serve on HTTPS / localhost for device features.</li>
+            <li>Auto-translate uses offline phrase map (extendable).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ---------------------------
+   Offline translations map (basic)
+   Extend this map to include more phrases / tokens
+   --------------------------- */
+const TRANSLATIONS = {
+  en: {},
+  hi: {
+    'Device ready': 'डिवाइस तैयार',
+    'Sensor': 'सेंसर',
+    'Location error': 'स्थान त्रुटि',
+    'User denied Geolocation': 'उपयोगकर्ता ने स्थान साझा करने से इनकार किया',
+    'IN': 'IN',
+    'OUT': 'OUT'
+  },
+  bn: { 'Device ready': 'ডিভাইস প্রস্তুত', 'Sensor': 'সেন্সর', 'Location error': 'অবস্থান ত্রুটি', 'User denied Geolocation': 'ব্যবহারকারী লোকেশন শেয়ার করা অস্বীকার করেছেন', 'IN':'IN','OUT':'OUT' },
+  mr: { 'Device ready':'डिव्हाइस रेडी','Sensor':'सेन्सर','Location error':'स्थान त्रुटी','User denied Geolocation':'युजरने लोकेशन नाकारली','IN':'IN','OUT':'OUT' },
+  ta: { 'Device ready':'பயன்பாட்டுக்குச் தயார்','Sensor':'இயந்திரம்','Location error':'இருக்கை பிழை','User denied Geolocation':'பயனர் இடத்தைக் கொடுக்க மறுத்தார்','IN':'IN','OUT':'OUT' },
+  te: { 'Device ready':'పరికరం సిద్ధం','Sensor':'సెన్సార్','Location error':'స్థాన తప్పు','User denied Geolocation':'వినియోగదారు జియోలోకేషన్ ని నిరాకరించాడు','IN':'IN','OUT':'OUT' },
+  kn: { 'Device ready':'ಸಾಧನ ಸಿದ್ದವಾಗಿದೆ','Sensor':'ಸೆನ್ಸರ್','Location error':'ಸ್ಥಳದ ದೋಷ','User denied Geolocation':'ಬಳಕೆದಾರ ಸ್ಥಳವನ್ನು ನಿರಾಕರಿಸಿದ್ದಾರೆ','IN':'IN','OUT':'OUT' },
+  gu: { 'Device ready':'ડિવાઇસ તૈયાર છે','Sensor':'સેન્સર','Location error':'સ્થાન ભૂલ','User denied Geolocation':'વપરાશકર્તાએ સ્થાન શેર કરવાનું ના કહ્યું','IN':'IN','OUT':'OUT' },
+  pa: { 'Device ready':'ਡਿਵਾਈਸ ਤਿਆਰ','Sensor':'ਸੈਂਸਰ','Location error':'ਟਿਕਾਣੇ ਵਿੱਚ ਗਲਤੀ','User denied Geolocation':'ਉਪਭੋਗੀ ਨੇ ਟਿਕਾਣਾ ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ','IN':'IN','OUT':'OUT' },
+  or: { 'Device ready':'ଡିଭାଇସ୍ ପ୍ରସ୍ତୁତ','Sensor':'ସେନ୍ସର','Location error':'ସ୍ଥାନ ତ୍ରୁଟି','User denied Geolocation':'ବ୍ୟବହାରକର୍ତ୍ତା ଅବସ୍ଥାନ ସେୟାର ନକଲେ','IN':'IN','OUT':'OUT' },
+  ml: { 'Device ready':'ഡിവൈസ് സജ്ജമാണ്','Sensor':'സെൻസർ','Location error':'സ്ഥലം പിശക്','User denied Geolocation':'ഉപയോക്താവ് സ്ഥാനമൊഴിഞ്ഞു','IN':'IN','OUT':'OUT' }
+};
+
+/* ---------------------------
+   UI elements
+   --------------------------- */
+const langEl = document.getElementById('lang');
+const findTitle = document.getElementById('findTitle');
+const findDesc = document.getElementById('findDesc');
+const btnNearbyDoctors = document.getElementById('btnNearbyDoctors');
+const btnNearbyHosp = document.getElementById('btnNearbyHosp');
+const doctorCard = document.getElementById('doctorCard');
+const docInitial = document.getElementById('docInitial');
+const docName = document.getElementById('docName');
+const docSpec = document.getElementById('docSpec');
+const docPhone = document.getElementById('docPhone');
+const docDist = document.getElementById('docDist');
+const docDir = document.getElementById('docDir');
+
+const monitorEl = document.getElementById('monitor');
+const autoTranslateChk = document.getElementById('autoTranslate');
+const cmdInput = document.getElementById('cmdInput');
+const btnSend = document.getElementById('btnSend');
+
+const btConnectBtn = document.getElementById('btConnect');
+const serialOpenBtn = document.getElementById('serialOpen');
+const disconnectBtn = document.getElementById('disconnect');
+
+/* ---------------------------
+   UI text translations (offline)
+   --------------------------- */
+const UI_STRINGS = {
+  en:{ findTitle:'Find Doctors', findDesc:'Search specialized doctors, view profile and get directions & contact.', nearbyDoctors:'Search nearby doctors', nearbyHospitals:'Search nearby hospitals', serialMonitor:'Serial Monitor', cmdPlaceholder:'Type a command or message to send to device', send:'Send' },
+  hi:{ findTitle:'डॉक्टर खोजें', findDesc:'विशेषज्ञ डॉक्टर खोजें, प्रोफ़ाइल देखें तथा दिशानिर्देश व संपर्क प्राप्त करें।', nearbyDoctors:'निकट के डॉक्टर खोजें', nearbyHospitals:'निकट के अस्पताल खोजें', serialMonitor:'सीरियल मॉनिटर', cmdPlaceholder:'डिवाइस को भेजने के लिए कमांड लिखें', send:'भेजें' },
+  bn:{ findTitle:'ডাক্তার খুঁজুন', findDesc:'বিশেষজ্ঞ ডাক্তার খুঁজুন, প্রোফাইল দেখুন ও নির্দেশনা ও যোগাযোগ জানুন।', nearbyDoctors:'নিকটবর্তী চিকিৎসক খুঁজুন', nearbyHospitals:'নিকটস্থ হাসপাতাল খুঁজুন', serialMonitor:'সিরিয়াল মনিটর', cmdPlaceholder:'ডিভাইসে পাঠানোর জন্য কমান্ড টাইপ করুন', send:'পাঠান' },
+  mr:{ findTitle:'डॉक्टर शोधा', findDesc:'विशेष डॉक्टर शोधा, प्रोफाइल पाहा आणि मार्गदर्शन व संपर्क मिळवा.', nearbyDoctors:'जवळचे डॉक्टर शोधा', nearbyHospitals:'जवळची रुग्णालये शोधा', serialMonitor:'सीरियल मॉनिटर', cmdPlaceholder:'डिव्हाइसला पाठवण्यासाठी कमांड टाका', send:'पाठवा' },
+  ta:{ findTitle:'மருத்துவரை காண்க', findDesc:'மூலவிடை மருத்துவர்களை கண்டறியவும், சுயவிவரங்களைக் காண்க மற்றும் வழிமுறைகள் பெறுங்கள்.', nearbyDoctors:'உங்கள் அருகிலுள்ள மருத்தவரைத் தேடுங்கள்', nearbyHospitals:'பக்கத்திலுள்ள மருத்துவமனைகள்', serialMonitor:'ஸீரியல் மானிட்டர்', cmdPlaceholder:'சாதனத்திற்கு அனுப்ப கட்டளை அல்லது செய்தியை உள்ளிடவும்', send:'அனுப்பு' },
+  te:{ findTitle:'డాక్టర్లను కనుగొనండి', findDesc:'నిపుణుల డాక్టర్లను కనుగొనండి, ప్రొఫైల్ చూడండి మరియు దిశలు మరియు సంప్రదింపులు పొందండి.', nearbyDoctors:'సమీప డాక్టర్‌లను వెనుకవ్వండి', nearbyHospitals:'సమీప ఆసుపత్రులు', serialMonitor:'సిరియల్ మానిటర్', cmdPlaceholder:'పరికరానికి పంపడానికి కమాండ్ లేదా సందేశాన్ని టైప్ చేయండి', send:'పంపండి' },
+  kn:{ findTitle:'ಡಾಕ್ಟರ್ ಹುಡುಕಿ', findDesc:'ನಿಪುಣ ವೈದ್ಯರನ್ನು ಹುಡುಕಿ, ಪ್ರೊಫೈಲ್ ನೋಡಿ ದಿಕ್ಕುಗಳು ಮತ್ತು ಸಂಪರ್ಕ ಪಡೆಯಿರಿ.', nearbyDoctors:'ನಿಕಟದ ವೈದ್ಯರನ್ನು ಹುಡುಕಿ', nearbyHospitals:'ನಿಕಟದ ಆಸ್ಪತ್ರೆಗೆ ಹುಡುಕಿ', serialMonitor:'ಸೀರಿಯಲ್ ಮಾನಿಟರ್', cmdPlaceholder:'ಡಿವೈಸ್‌ಗೆ ಕಮಾಂಡ್ ಅಥವಾ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ', send:'ಕಳುಹಿಸಿ' },
+  gu:{ findTitle:'ડાક્ટરો શોધો', findDesc:'વિશેષ ડોકટરો શોધો, પ્રોફાઇલ જુઓ અને દિશા અને સંપર્ક મેળવો.', nearbyDoctors:'નજીકના ડોકટરો શોધો', nearbyHospitals:'નજીકના હોસ્પિટલ શોધો', serialMonitor:'સીરિયલ મૉનિટર', cmdPlaceholder:'ડિવાઇસને મોકલવા માટે કમાન્ડ લખો', send:'મોકલો' },
+  pa:{ findTitle:'ਡਾਕਟਰ ਲੱਭੋ', findDesc:'ਮਾਹਰ ਡਾਕਟਰ ਲੱਭੋ, ਪ੍ਰੋਫਾਈਲ ਦੇਖੋ ਅਤੇ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ ਅਤੇ ਸੰਪਰਕ ਪ੍ਰਾਪਤ ਕਰੋ।', nearbyDoctors:'ਨਜ਼ਦੀਕੀ ਡਾਕਟਰ ਲੱਭੋ', nearbyHospitals:'ਨਜ਼ਦੀਕੀ ਹਸਪਤਾਲ ਲੱਭੋ', serialMonitor:'ਸੀਰੀਅਲ ਮਾਨੀਟਰ', cmdPlaceholder:'ਡਿਵਾਈਸ ਨੂੰ ਭੇਜਣ ਲਈ ਕਮਾਂਡ ਲਿਖੋ', send:'ਭੇਜੋ' },
+  or:{ findTitle:'ଡାକ୍ତର ଖୋଜନ୍ତୁ', findDesc:'ବିଶେଷଜ୍ଞ ଡାକ୍ତରଙ୍କୁ ଖୋଜନ୍ତୁ, ପ୍ରୋଫାଇଲ୍ ଦେଖନ୍ତୁ ଏବଂ ଦିଗ ଓ ସଂଯୋଗ ପାଆନ୍ତୁ।', nearbyDoctors:'ନିକଟସ୍ଥ ଡାକ୍ତର ଖୋଜନ୍ତୁ', nearbyHospitals:'ନିକଟସ୍ଥ ହସ୍ପିଟାଲ ଖୋଜନ୍ତୁ', serialMonitor:'ସିରିୟାଲ ମନିଟର', cmdPlaceholder:'ଡିଭାଇସ୍‌କୁ ପଠାଇବାକୁ କମାଣ୍ଡ କିମ୍ବା ବାର୍ତ୍ତା ଟାଇପ୍ କରନ୍ତୁ', send:'ପଠାନ୍ତୁ' },
+  ml:{ findTitle:'ഡോക്ടർമാരെ കണ്ടെത്തുക', findDesc:'നിപുണ ഡോക്ടർമാരെ കണ്ടെത്തുക, പ്രൊഫൈൽ കാണുക, മാർഗ്ഗനിർദ്ദേശങ്ങളും ബന്ധങ്ങളും നേടുക.', nearbyDoctors:'സമീപ ഡോക്ടർമാർ കണ്ടെത്തുക', nearbyHospitals:'സമീപ ആശുപത്രികൾ കണ്ടെത്തുക', serialMonitor:'സീരിയൽ മോണിറ്റർ', cmdPlaceholder:'ഡിവൈസിലേക്കുള്ള കമാൻഡ് അല്ലെങ്കിൽ സന്ദേശം ടൈപ്പ് ചെയ്യുക', send:'അയയ്ക്കുക' }
+};
+
+function applyLanguage(code){
+  const S = UI_STRINGS[code] || UI_STRINGS.en;
+  findTitle.innerText = S.findTitle;
+  findDesc.innerText = S.findDesc;
+  btnNearbyDoctors.innerText = S.nearbyDoctors;
+  btnNearbyHosp.innerText = S.nearbyHospitals;
+  document.getElementById('monitorTitle').innerText = S.serialMonitor;
+  cmdInput.placeholder = S.cmdPlaceholder;
+  btnSend.innerText = S.send;
+}
+langEl.addEventListener('change', ()=> applyLanguage(langEl.value));
+applyLanguage(langEl.value);
+
+/* ---------------------------
+   Sample doctors (final) - keep a few nearby
+   --------------------------- */
+const DOCTORS = [
+  { name:'Dr. Meera Sharma', spec:'Neurologist', phone:'+919876543210', lat:28.6139, lon:77.2090 },
+  { name:'Dr. Ravi Patel', spec:'Cardiologist', phone:'+919812345678', lat:28.7, lon:77.2 },
+  { name:'Dr. Anjali Nair', spec:'Physiotherapist', phone:'+918765432101', lat:28.6, lon:77.25 }
+];
+
+/* ---------------------------
+   Distance & Maps helpers
+   --------------------------- */
+function toRad(v){ return v * Math.PI / 180; }
+function haversine(lat1,lon1,lat2,lon2){
+  const R=6371; const dLat=toRad(lat2-lat1); const dLon=toRad(lon2-lon1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+  const c = 2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R*c;
+}
+function openMapsSearch(query, lat, lon){
+  const ua = navigator.userAgent||'';
+  if(/iPhone|iPad|iPod/i.test(ua)){
+    window.open(`maps://maps.apple.com/?q=${encodeURIComponent(query)}&ll=${lat},${lon}`,'_blank');
+  } else {
+    window.open(`https://www.google.com/maps/search/${encodeURIComponent(query)}/@${lat},${lon},14z`,'_blank');
+  }
+}
+
+/* ---------------------------
+   Find nearest doctor and populate card (uses real geolocation)
+   --------------------------- */
+document.getElementById('btnNearbyDoctors').addEventListener('click', ()=>{
+  if(!navigator.geolocation){ alert('Geolocation not supported'); return; }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    // compute distances
+    const list = DOCTORS.map(d => ({...d, dist: haversine(lat,lon,d.lat,d.lon)})).sort((a,b)=>a.dist-b.dist);
+    const nearest = list[0];
+    if(nearest){
+      showDoctor(nearest, lat, lon);
+      // also open doctor card or highlight
+      appendMonitor(`Nearest doctor: ${nearest.name} (${nearest.dist.toFixed(1)} km)`, 'in');
+    } else {
+      appendMonitor('No doctors found', 'in');
+    }
+  }, err => appendMonitor('Location error: ' + err.message, 'in'), { enableHighAccuracy:true, timeout:10000 });
+});
+
+function showDoctor(doc, originLat, originLon){
+  doctorCard.style.display = 'block';
+  docInitial.innerText = doc.name.split(' ').slice(0,2).map(n=>n[0]).join('');
+  docName.innerText = doc.name;
+  docSpec.innerText = doc.spec;
+  docPhone.href = 'tel:' + doc.phone.replace(/\s+/g,'');
+  docPhone.innerText = doc.phone;
+  const dist = haversine(originLat, originLon, doc.lat, doc.lon);
+  docDist.innerText = dist.toFixed(1) + ' km';
+  docDir.onclick = ()=> openMapsSearch(doc.name + ' ' + doc.spec, doc.lat, doc.lon);
+}
+
+/* Nearby hospitals from left panel */
+document.getElementById('btnNearbyHosp').addEventListener('click', ()=>{
+  if(!navigator.geolocation){ alert('Geolocation not supported'); return; }
+  navigator.geolocation.getCurrentPosition(pos=> openMapsSearch('hospitals', pos.coords.latitude, pos.coords.longitude),
+    err => appendMonitor('Location error: ' + err.message, 'in'), { enableHighAccuracy:true, timeout:10000 });
+});
+
+/* ---------------------------
+   Monitor append + local storage
+   --------------------------- */
+function appendMonitor(text, dir='in'){
+  const now = new Date(); const ts = now.toLocaleTimeString();
+  // translate if auto-translate is on
+  if(autoTranslateChk.checked){
+    translateSerial(text, langEl.value).then(translated=>{
+      _append(ts, dir, translated);
+      saveLog(now, `${ts} ${dir==='in'?'IN':'OUT'} ${translated}`);
+    }).catch(()=>{ _append(ts,dir,text); saveLog(now, `${ts} ${dir==='in'?'IN':'OUT'} ${text}`); });
+  } else {
+    _append(ts,dir,text);
+    saveLog(now, `${ts} ${dir==='in'?'IN':'OUT'} ${text}`);
+  }
+}
+function _append(ts,dir,text){
+  const line = `${ts} ${dir==='in'?'⟵':'⟶'} ${text}`;
+  const el = document.createElement('div'); el.textContent = line;
+  monitorEl.appendChild(el);
+  monitorEl.scrollTop = monitorEl.scrollHeight;
+}
+function saveLog(date,line){
+  const key = `ng_logs_${date.toISOString().slice(0,10)}`;
+  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+  arr.push(line);
+  localStorage.setItem(key, JSON.stringify(arr));
+}
+
+/* ---------------------------
+   Offline serial translation engine
+   - simple token/phrase replacement using TRANSLATIONS map
+   - extend TRANSLATIONS with more entries if needed
+   --------------------------- */
+async function translateSerial(text, targetLang){
+  if(!TRANSLATIONS[targetLang]) return text;
+  // simple approach: for each known phrase, replace all occurrences (case-sensitive)
+  let t = text;
+  const map = TRANSLATIONS[targetLang];
+  // Replace longer phrases first (sort by length desc)
+  const keys = Object.keys(map).sort((a,b)=>b.length-a.length);
+  keys.forEach(k=>{
+    const v = map[k];
+    // use global replace, escape regex chars in k
+    const esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    t = t.replace(new RegExp(esc, 'g'), v);
+  });
+  return t;
+}
+
+/* ---------------------------
+   Web Bluetooth (NUS-friendly)
+   --------------------------- */
+let device = null, gattServer = null, txChar=null, rxChar=null;
+async function connectBluetooth(){
+  if(!navigator.bluetooth){ alert('Web Bluetooth not available. Use Chrome/Edge on HTTPS.'); return; }
+  try{
+    appendMonitor('Requesting Bluetooth device...', 'out');
+    device = await navigator.bluetooth.requestDevice({ acceptAllDevices:true, optionalServices:['6e400001-b5a3-f393-e0a9-e50e24dcca9e','battery_service'] });
+    appendMonitor('Selected: ' + (device.name || 'Unknown'), 'in');
+    device.addEventListener('gattserverdisconnected', onGattDisconnected);
+    gattServer = await device.gatt.connect();
+    appendMonitor('GATT connected', 'in');
+    try{
+      const svc = await gattServer.getPrimaryService('6e400001-b5a3-f393-e0a9-e50e24dcca9e');
+      txChar = await svc.getCharacteristic('6e400003-b5a3-f393-e0a9-e50e24dcca9e'); // notify
+      rxChar = await svc.getCharacteristic('6e400002-b5a3-f393-e0a9-e50e24dcca9e'); // write
+      await txChar.startNotifications();
+      txChar.addEventListener('characteristicvaluechanged', e => {
+        const text = new TextDecoder().decode(e.target.value);
+        appendMonitor(text, 'in');
+      });
+      appendMonitor('Connected to device (NUS)', 'in');
+      disconnectBtn.style.display = 'inline-block';
+      btConnectBtn.style.display = 'none';
+      serialOpenBtn.style.display = 'none';
+    }catch(e){
+      appendMonitor('Connected but UART not found on device (demo)', 'in');
+      disconnectBtn.style.display = 'inline-block';
+      btConnectBtn.style.display = 'none';
+    }
+  } catch(err){
+    appendMonitor('Bluetooth error: ' + err.message, 'in');
+  }
+}
+function onGattDisconnected(){ appendMonitor('Bluetooth disconnected','in'); disconnectBtn.style.display='none'; btConnectBtn.style.display='inline-block'; serialOpenBtn.style.display='inline-block'; }
+
+/* write via bluetooth */
+async function writeBluetooth(text){
+  if(!rxChar){ appendMonitor('Bluetooth write not available','out'); return; }
+  try{ await rxChar.writeValue(new TextEncoder().encode(text + '\n')); appendMonitor(text,'out'); } catch(e){ appendMonitor('BT write error: '+e.message,'in'); }
+}
+
+/* ---------------------------
+   Web Serial
+   --------------------------- */
+let port = null, reader = null, keepReading=false;
+async function openSerial(){
+  if(!('serial' in navigator)){ alert('Web Serial not supported. Use Chrome/Edge on HTTPS.'); return; }
+  try{
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate:115200 });
+    appendMonitor('Serial port opened','in');
+    disconnectBtn.style.display='inline-block';
+    serialOpenBtn.style.display='none';
+    btConnectBtn.style.display='none';
+    keepReading = true;
+    readSerialLoop();
+  } catch(e){ appendMonitor('Serial open error: '+e.message,'in'); }
+}
+async function readSerialLoop(){
+  while(port && port.readable && keepReading){
+    reader = port.readable.getReader();
+    try{
+      while(true){
+        const { value, done } = await reader.read();
+        if(done) break;
+        if(value){
+          const text = new TextDecoder().decode(value);
+          appendMonitor(text,'in');
+        }
+      }
+    } catch(e){ appendMonitor('Serial read error: '+e.message,'in'); }
+    finally { reader.releaseLock(); break; }
+  }
+}
+async function writeSerial(text){
+  if(!port || !port.writable){ appendMonitor('Serial not open','out'); return; }
+  const writer = port.writable.getWriter();
+  try{ await writer.write(new TextEncoder().encode(text + '\n')); appendMonitor(text,'out'); } catch(e){ appendMonitor('Serial write error: '+e.message,'in'); } finally { writer.releaseLock(); }
+}
+
+/* ---------------------------
+   Disconnect both
+   --------------------------- */
+async function disconnectAll(){
+  try{ if(gattServer && gattServer.connected) gattServer.disconnect(); } catch(e){}
+  try{ if(reader){ await reader.cancel(); reader=null; } } catch(e){}
+  try{ if(port){ await port.close(); port=null; } } catch(e){}
+  keepReading=false; port=null; reader=null; device=null; txChar=null; rxChar=null; gattServer=null;
+  appendMonitor('Disconnected','in'); disconnectBtn.style.display='none'; btConnectBtn.style.display='inline-block'; serialOpenBtn.style.display='inline-block';
+}
+
+/* ---------------------------
+   Wiring UI events
+   --------------------------- */
+btConnectBtn.addEventListener('click', connectBluetooth);
+serialOpenBtn.addEventListener('click', openSerial);
+disconnectBtn.addEventListener('click', disconnectAll);
+btnSend.addEventListener('click', ()=>{
+  const txt = cmdInput.value.trim(); if(!txt) return;
+  if(rxChar){ writeBluetooth(txt); }
+  else if(port){ writeSerial(txt); }
+  else { appendMonitor('No device connected to send', 'out'); }
+  cmdInput.value='';
+});
+cmdInput.addEventListener('keydown', e=>{ if(e.key==='Enter') btnSend.click(); });
+
+/* Simulated incoming messages for demo (will be translated when auto-translate checked) */
+setTimeout(()=> appendMonitor('Device ready','in'), 900);
+setTimeout(()=> appendMonitor('Sensor: flex=0.78','in'), 1600);
+setTimeout(()=> appendMonitor('Location error: User denied Geolocation','in'), 2400);
+
+</script>
+</body>
+</html>
+
+
