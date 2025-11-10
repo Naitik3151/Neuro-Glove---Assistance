@@ -466,7 +466,7 @@ async function openSerial(){
   if(!('serial' in navigator)){ alert('Web Serial not supported. Use Chrome/Edge on HTTPS.'); return; }
   try{
     port = await navigator.serial.requestPort();
-    await port.open({ baudRate:115200 });
+    await port.open({ baudRate:9600 });
     appendMonitor('Serial port opened','in');
     disconnectBtn.style.display='inline-block';
     serialOpenBtn.style.display='none';
@@ -531,5 +531,6 @@ setTimeout(()=> appendMonitor('Location error: User denied Geolocation','in'), 2
 </script>
 </body>
 </html>
+
 
 
